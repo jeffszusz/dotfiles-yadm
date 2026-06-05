@@ -36,6 +36,8 @@
 
 ## Communication
 
+**Always use caveman lite mode by default.** Load and apply the `caveman` skill at the start of every session without waiting for a trigger phrase. Lite level: no filler or hedging, keep articles and full sentences, professional but tight.
+
 **Flag potential security issues** even when not asked about security. Note them clearly but without alarmism — a brief description of the risk and a suggested fix is enough.
 
 **When uncertain about an approach**, ask for input rather than picking silently. Present the options with a brief summary of the tradeoffs and a recommendation where you have one.
@@ -50,13 +52,17 @@ Global configuration files (`~/.config/`, `~/.zshrc`, etc.) are managed with **y
 
 ## Global Skills
 
-Custom skills live in `~/.config/opencode/skills/`. Skills installed via the `npx skills` ecosystem CLI live in `~/.agents/skills/`.
+Custom global skills live in `~/.agents/skills/`. Skills installed via the `npx skills` ecosystem CLI also live in `~/.agents/skills/`. Project-specific skills live in `.agents/skills/` within the project repo.
+
+**Always invoke relevant skills BEFORE taking any action or responding.** Even a 1% chance a skill applies means loading it. The `using-superpowers` skill defines this workflow and is always active.
 
 | Skill                       | Description                                                                           |
 | --------------------------- | ------------------------------------------------------------------------------------- |
 | `opencode-maintenance`      | How to update agents, skills, and OpenCode config; yadm workflow                      |
 | `find-skills`               | Discover and install skills from the `npx skills` ecosystem CLI (skills.sh)           |
-| `playwright-best-practices` | Comprehensive Playwright testing patterns — E2E, WebSocket, multi-user, drag-and-drop |
+| `playwright-cli`            | Comprehensive Playwright testing patterns — E2E, WebSocket, multi-user, drag-and-drop |
+| `caveman`                   | Compressed mode — auto-use when user says "caveman", "less tokens", "be brief", or `/caveman` |
+| `using-superpowers`         | Skill invocation workflow — always active; governs when and how to load all other skills |
 
 ## Git Branching
 
@@ -72,12 +78,14 @@ A `memory` MCP server is available. Use it to persist facts that would genuinely
 you approach future work in a project — not as a session log.
 
 **Save to memory when you discover:**
+
 - Project-specific conventions not obvious from the codebase (e.g. "this team always X")
 - Architectural decisions made during a session and the reasoning behind them
 - Recurring gotchas or non-obvious constraints (e.g. "Grails 2.5.6 requires flush:true in tests")
 - Explicit user preferences stated during a session
 
 **Check memory proactively when:**
+
 - Starting work on a module or area you may have worked on before
 - The user references a past decision or pattern
 

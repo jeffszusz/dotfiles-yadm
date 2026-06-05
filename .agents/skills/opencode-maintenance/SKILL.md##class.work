@@ -68,10 +68,6 @@ vim ~/.config/opencode/agent/my-agent.md
 vim ~/.config/opencode/agent/my-agent.md##class.work
 ```
 
-### After any global agent change
-
-Update the alternates tracking list in `~/.config/opencode/AGENT_MAINTENANCE.md`.
-
 ### Removing a global agent
 
 ```
