@@ -56,13 +56,14 @@ Custom global skills live in `~/.agents/skills/`. Skills installed via the `npx 
 
 **Always invoke relevant skills BEFORE taking any action or responding.** Even a 1% chance a skill applies means loading it. The `using-superpowers` skill defines this workflow and is always active.
 
-| Skill                       | Description                                                                           |
-| --------------------------- | ------------------------------------------------------------------------------------- |
-| `opencode-maintenance`      | How to update agents, skills, and OpenCode config; yadm workflow                      |
-| `find-skills`               | Discover and install skills from the `npx skills` ecosystem CLI (skills.sh)           |
-| `playwright-cli`            | Comprehensive Playwright testing patterns — E2E, WebSocket, multi-user, drag-and-drop |
-| `caveman`                   | Compressed mode — auto-use when user says "caveman", "less tokens", "be brief", or `/caveman` |
-| `using-superpowers`         | Skill invocation workflow — always active; governs when and how to load all other skills |
+| Skill                  | Description                                                                                   |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| `opencode-maintenance` | How to update agents, skills, and OpenCode config; yadm workflow                              |
+| `find-skills`          | Discover and install skills from the `npx skills` ecosystem CLI (skills.sh)                   |
+| `playwright-cli`       | Comprehensive Playwright testing patterns — E2E, WebSocket, multi-user, drag-and-drop         |
+| `code-refactoring`     | Refactor code — Extract Method, DRY, SOLID, test-first, behavior-preserving workflow          |
+| `caveman`              | Compressed mode — auto-use when user says "caveman", "less tokens", "be brief", or `/caveman` |
+| `using-superpowers`    | Skill invocation workflow — always active; governs when and how to load all other skills      |
 
 ## Git Branching
 
