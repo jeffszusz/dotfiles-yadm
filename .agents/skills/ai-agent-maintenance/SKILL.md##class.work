@@ -1,22 +1,24 @@
 ---
-name: opencode-maintenance
-description: How to update agent definitions, skill files, AGENTS.md, and opencode config when new patterns, gotchas, or conventions are discovered. Covers the decision tree for where knowledge lives, yadm vs project git workflows, and skill and agent quality rules.
+name: ai-agent-maintenance
+description: How to update agent definitions, skill files, AGENTS.md, and AI coding assistant configs (OpenCode, Copilot CLI) when new patterns, gotchas, or conventions are discovered. Covers the decision tree for where knowledge lives, yadm vs project git workflows, and skill and agent quality rules.
 ---
 
 ## Decision Tree: Where Does New Knowledge Go?
 
-When something new is learned about how to work on a project or with OpenCode, pick the right home before writing anything:
+When something new is learned about how to work on a project or with an AI coding assistant, pick the right home before writing anything:
 
 | What you learned | Where it goes |
 |---|---|
 | Recurring gotcha or convention in a specific project | Project `AGENTS.md` (always in context) |
 | Extends an existing skill's domain (new attribute, new gotcha, corrected path) | Update that skill's `SKILL.md` |
 | New domain that doesn't fit any existing skill | Create a new skill |
-| Agent should behave differently across all projects | Global agent alternate in yadm (`~/.config/opencode/agent/`) |
-| Agent should behave differently in one project only | Project agent in `.opencode/agents/` in that repo |
+| OpenCode agent should behave differently across all projects | Global agent alternate in yadm (`~/.config/opencode/agent/`) |
+| OpenCode agent should behave differently in one project only | Project agent in `.opencode/agents/` in that repo |
+| Copilot CLI agent (user-global) | `~/.copilot/agents/*.agent.md`, tracked in yadm as plain file |
+| Copilot CLI agent (project-scoped) | `.github/agents/*.agent.md` in the repo |
 | Tool-agnostic reusable project knowledge | Project skill in `.agents/skills/` in that repo |
 | OpenCode config change (model, MCP, permissions) | `opencode.json` alternate in yadm |
-| How-to workflow for maintaining OpenCode config | This skill |
+| How-to workflow for maintaining AI agent config | This skill |
 
 **Key distinction — AGENTS.md vs a skill:** `AGENTS.md` is always injected into every session in that project. Use it for short, always-relevant facts (naming conventions, state architecture summary, key file locations). Skills are loaded on demand. Use skills for deeper domain knowledge that only matters sometimes.
 
@@ -156,6 +158,17 @@ Keep descriptions under ~200 characters. More detail goes in the skill body.
 ### Stale `appliesTo` field
 
 `appliesTo: '**'` is **not a real OpenCode frontmatter field** — remove it if seen in any agent file. It was added historically and has no effect.
+
+### Copilot CLI agents (`~/.copilot/agents/`)
+
+- Files must be named `agent-name.agent.md` (the `.agent.md` suffix is required)
+- Frontmatter is YAML; **quote any description value that contains a colon** or it will fail to parse
+- Supported frontmatter keys: `name`, `description`, `model`, `tools`
+- `tools` is a list of string names e.g. `["read", "search", "bash"]` — omit entirely to allow all tools
+- No `mode`, `color`, `temperature`, or `permission` keys — these are OpenCode-only and will be ignored or cause errors
+- No `##class` alternates — Copilot CLI agents on this machine are work-only, tracked as plain files in yadm
+- Adding/editing: `yadm add ~/.copilot/agents/my-agent.agent.md && yadm commit -m "..."`
+- Use `/agent` in Copilot CLI to browse available agents after adding
 
 ---
 
