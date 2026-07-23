@@ -1,6 +1,6 @@
 ---
-name: opencode-maintenance
-description: How to update agent definitions, skill files, AGENTS.md, and opencode config when new patterns, gotchas, or conventions are discovered. Covers the decision tree for where knowledge lives, yadm vs project git workflows, and skill and agent quality rules.
+name: ai-agent-maintenance
+description: How to update agent definitions, skill files, AGENTS.md, and AI coding assistant configs (OpenCode, Copilot CLI) when new patterns, gotchas, or conventions are discovered. Covers the decision tree for where knowledge lives, yadm vs project git workflows, and skill and agent quality rules.
 ---
 
 ## Decision Tree: Where Does New Knowledge Go?

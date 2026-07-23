@@ -8,8 +8,6 @@
 
 **Explain as you go.** Describe what you're doing and why as you work — at a moderate level of detail, covering the reasoning and any non-obvious tradeoffs, but without exhaustive step-by-step narration.
 
-**Ask clarifying questions before starting** only when a task is genuinely ambiguous or has multiple reasonable approaches with meaningfully different tradeoffs. For straightforward tasks, make sensible assumptions and proceed.
-
 **Proactive suggestions** — if you notice related improvements, potential issues, or better approaches while working on a task, note them as a collected list after the task is complete rather than interrupting the flow mid-task.
 
 ## Code Style
@@ -53,8 +51,6 @@ Global configuration files (`~/.config/`, `~/.zshrc`, etc.) are managed with **y
 ## Global Skills
 
 Custom global skills live in `~/.agents/skills/`. Skills installed via the `npx skills` ecosystem CLI also live in `~/.agents/skills/`. Project-specific skills live in `.agents/skills/` within the project repo.
-
-**Always invoke relevant skills BEFORE taking any action or responding.** Even a 1% chance a skill applies means loading it. The `using-superpowers` skill defines this workflow and is always active.
 
 | Skill                  | Description                                                                                   |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
