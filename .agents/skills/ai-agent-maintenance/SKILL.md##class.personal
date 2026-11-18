@@ -193,11 +193,9 @@ This section describes the current state of OpenCode config on this machine (`lo
 
 ### Global agents (yadm, `~/.config/opencode/agent/`)
 
-9 agents, all with `##class.work` / `##class.personal` alternates (model ID is the only difference):
+8 agents, all with `##class.work` / `##class.personal` alternates (model IDs differ; `debugger`, `deep-thinker` and `test-writer` also differ in test-command permissions, and `test-writer` has project-specific body text):
 
-`code-reviewer`, `debugger`, `deep-thinker`, `docs-maintainer`, `git-assistant`, `refactorer`, `researcher`, `test-writer`, `ux-designer`
-
-See `~/.config/opencode/AGENT_MAINTENANCE.md` for the full alternates tracking list.
+`code-reviewer`, `debugger`, `deep-thinker`, `docs-maintainer`, `git-assistant`, `researcher`, `test-writer`, `ux-designer`
 
 ### Global skills (yadm, `~/.agents/skills/`)
 
@@ -205,10 +203,12 @@ Global skills live in `~/.agents/skills/` and are tracked by yadm.
 
 | Skill | Location | Alternates? | Description |
 |---|---|---|---|
-| `opencode-maintenance` | `~/.agents/skills/` | Yes (`##class.work` / `##class.personal`) | This skill |
+| `ai-agent-maintenance` | `~/.agents/skills/` | Yes (`##class.work` / `##class.personal`) | This skill |
 | `find-skills` | `~/.agents/skills/` | No | Discover and install skills from the `npx skills` ecosystem CLI (skills.sh) |
 | `playwright-cli` | `~/.agents/skills/` | No | Microsoft Playwright CLI skill — test generation, session management, tracing, request mocking, video recording (both machines) |
-| `code-refactoring` | `~/.agents/skills/` | Yes (`##class.personal` only) | Supercent code refactoring patterns — Extract Method, DRY, polymorphism, parameter objects, SOLID. Personal only; repo unavailable via skills CLI, manually created from skills.sh content. |
+| `code-refactoring` | `~/.agents/skills/` | Yes (`##class.work` / `##class.personal`, identical content) | Code refactoring patterns — Extract Method, DRY, polymorphism, parameter objects, SOLID. Manually created from skills.sh content. |
+| `caveman` | `~/.agents/skills/` | No | Compressed communication mode; default lite per global AGENTS.md |
+| `using-iwdp-mcp` | `~/.agents/skills/` | No | iwdp-mcp device inspection (work only in practice) |
 
 ### Active projects with project-level OpenCode config
 
