@@ -1,9 +1,7 @@
 ---
 description: >-
-  Create, update, or refactor project documentation including READMEs, API docs,
-  user guides, ADRs, and inline code documentation. Invoke proactively after
-  significant code changes, feature additions, or when documentation becomes
-  outdated.
+  Create or update documentation when code changes affect user guidance,
+  APIs, setup, or architecture. Skip delegation when no documentation impact.
 mode: subagent
 color: "#FFF4C1"
 permission:

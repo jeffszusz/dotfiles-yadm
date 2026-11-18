@@ -32,6 +32,14 @@
 
 **Write documentation alongside code** — Use the `docs-maintainer` subagent when creating documentation, or at minimum update relevant docs as you implement. Documentation should not lag behind implementation.
 
+## Agent Routing
+
+- Keep Build as the owner and default to one agent. Delegate only when a cheaper specialist reduces total token spend or context isolation materially helps; parallelize only independent workstreams or when it demonstrably saves context/tokens.
+- Use Explore for local repository investigation and Researcher for external, current, source-backed facts.
+- Delegate to Test-writer for complex test design or coverage gaps; use Docs-maintainer only when a change affects documentation.
+- Use Code-reviewer for high-risk changes (security/data, accessibility/focus, or broad cross-module behavior). Before commit, recommend review if none has happened.
+- Use Deep-thinker only when the user explicitly asks for manual escalation; do not escalate automatically.
+
 ## Communication
 
 **Always use caveman lite mode by default.** Load and apply the `caveman` skill at the start of every session without waiting for a trigger phrase. Lite level: no filler or hedging, keep articles and full sentences, professional but tight.
@@ -46,7 +54,7 @@ Primary languages are **TypeScript and JavaScript**. Python is acceptable when i
 
 ## Dotfiles
 
-Global configuration files (`~/.config/`, `~/.zshrc`, etc.) are managed with **yadm** — use `yadm` commands instead of plain `git` when working with dotfiles. Load the `opencode-maintenance` skill for the full workflow when making agent, skill, or config changes.
+Global configuration files (`~/.config/`, `~/.zshrc`, etc.) are managed with **yadm** — use `yadm` commands instead of plain `git` when working with dotfiles. Load the `ai-agent-maintenance` skill for the full workflow when making agent, skill, or config changes.
 
 ## Global Skills
 
@@ -54,7 +62,7 @@ Custom global skills live in `~/.agents/skills/`. Skills installed via the `npx 
 
 | Skill                  | Description                                                                                   |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
-| `opencode-maintenance` | How to update agents, skills, and OpenCode config; yadm workflow                              |
+| `ai-agent-maintenance` | How to update agents, skills, and OpenCode config; yadm workflow                              |
 | `find-skills`          | Discover and install skills from the `npx skills` ecosystem CLI (skills.sh)                   |
 | `playwright-cli`       | Comprehensive Playwright testing patterns — E2E, WebSocket, multi-user, drag-and-drop         |
 | `code-refactoring`     | Refactor code — Extract Method, DRY, SOLID, test-first, behavior-preserving workflow          |
