@@ -1,11 +1,11 @@
 ---
 name: implementation-workflow
-description: Use when starting work on a Jira ticket. Creates a per-ticket folder of Herdr-managed git worktrees (one per repository involved) and a workspace on it. Requires HERDR_ENV=1.
+description: Use when starting work on a Jira ticket. Creates a per-ticket folder of Herdr-managed git worktrees, one per repository involved, each in its own workspace. Requires HERDR_ENV=1.
 ---
 
 # Implementation workflow
 
-Never implement a ticket in a primary checkout. Each ticket gets one folder holding a worktree for every repository it touches, all on the same branch. A project skill (for example a project's delegation skill) may add steps; follow it too.
+Never implement a ticket in a primary checkout. Each ticket gets one folder holding a worktree for every repository it touches, all on the same branch, each in its own Herdr workspace. A project skill (for example a project's delegation skill) may add steps; follow it too.
 
 ## Naming
 
@@ -25,14 +25,8 @@ Never implement a ticket in a primary checkout. Each ticket gets one folder hold
    herdr worktree create --cwd <repo> --branch <branch> --path ~/work/herdr-workspaces/<branch>/<repo-dir-name> --label <label> --no-focus
    ```
 
-   Pass `--base` only when the intended base is known (fetch first). Don't use `--trust-repository` unless the user has verified the repository.
-4. Open one workspace on the ticket folder so one agent sees every repo as a sibling:
-
-   ```bash
-   herdr workspace create --cwd ~/work/herdr-workspaces/<branch> --label <label> --no-focus
-   ```
-
-   Each `worktree create` also opens its own workspace. Close those extras with `herdr workspace close <id>` once this one exists, unless the user wants them. Closing leaves checkouts and branches intact.
+   Pass `--base` only when the intended base is known (fetch first). With `--base`, git makes the base branch the new branch's upstream; run `git -C <worktree> branch --unset-upstream` so a bare `git push` can't target it. Don't use `--trust-repository` unless the user has verified the repository.
+4. Each `worktree create` opens a Herdr workspace for that worktree. Keep them: plugins such as reviewr attach to them. Run the agent in the root pane of the primary repo's workspace, so its working directory is that worktree and the repo's own instructions load; the other repos' worktrees are siblings at `../<repo-dir-name>`.
 5. Work in the worktree paths, never in the primary checkouts. Keep the user's focus unchanged unless asked.
 
 ## Running the app
