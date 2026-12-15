@@ -24,6 +24,8 @@ When something new is learned about how to work on a project or with an AI codin
 
 **Key distinction — skill vs agent:** Skills inject domain knowledge. Agents enforce permission boundaries or use a different model. If the main value is "tell the agent how things work here", it's a skill. If the main value is "this task needs read-only access" or "this task needs a specific model", it's an agent.
 
+**Key distinction — global instruction files are per harness:** there is no shared global `AGENTS.md`. OpenCode reads `~/.config/opencode/AGENTS.md` and Copilot CLI reads `~/.copilot/copilot-instructions.md`; only `~/.agents/skills/` is shared. Rules that must hold for every agent (commit approval, Jira-key prefix, no co-author trailers, no tsk in commits or docs, safety, ctx7 usage) belong in both files. When you change one, change the other in the same session. Harness-specific content (yadm, Memory MCP) stays in its own file.
+
 ---
 
 ## Yadm Workflow (Global Agents, Skills, Config)

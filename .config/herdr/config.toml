@@ -1,0 +1,16 @@
+onboarding = false
+
+[ui]
+status_indicators = "symbols"
+
+[keys]
+
+[[keys.command]]
+key = "prefix+t"
+type = "plugin_action"
+command = "herdr-tsk.open-board"
+
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "herdr-tsk.quick-capture"

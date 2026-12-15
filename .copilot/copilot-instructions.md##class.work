@@ -1,0 +1,30 @@
+# Personal Copilot CLI Instructions
+
+Keep in sync with ~/.config/opencode/AGENTS.md (see the ai-agent-maintenance skill).
+
+## Commits and tickets
+
+- Tickets are tracked by Jira key (e.g. `F3-1234`). Branches are `<JIRA-KEY>_<short_description>`.
+- Prefix every commit message with the Jira key (e.g. `F3-1234 ...`). Infer it from the branch name; if it can't be inferred, ask.
+- Always show the proposed commit message and wait for explicit approval before running `git commit`, even when the task feels complete. Never push unless asked.
+- Do not add `Co-authored-by` trailers or mention the AI tool in commit messages.
+- Never mention tsk (the local task board) in commits, branches, PRs, or any repo document.
+
+## Safety
+
+- Flag clear security, data-loss, and destructive-operation risks.
+- Ask before destructive commands (deleting worktrees, branches, Docker volumes, force operations), before overwriting existing files, and before choosing an approach when the tradeoff depends on user intent.
+- Never print or read credential files such as `~/.copilot/config.json`.
+
+## Verification
+
+- Use project-defined formatting, lint, test, and build commands, and report which ran and whether they passed. A project's own rules about when to run them take precedence.
+
+## Library documentation
+
+When a task depends on a library, framework, SDK, API, or CLI tool, fetch current docs with the `ctx7` CLI instead of relying on memory:
+
+1. `npx ctx7@latest library <name> "<what to look up>"` to get an ID like `/org/project` (official name, e.g. "Next.js").
+2. `npx ctx7@latest docs <libraryId> "<one specific question>"`: one command per distinct concept, at most 3 per question.
+
+Do not put secrets in queries. On a quota error, tell the user (`npx ctx7@latest login` or `CONTEXT7_API_KEY`) rather than silently using memory.
